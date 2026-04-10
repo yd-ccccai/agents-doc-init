@@ -22,7 +22,7 @@ npx skills add https://github.com/yd-ccccai/agents-doc-init.git
 
 ### agents-doc-init
 
-Use when a repository needs an agent-facing documentation system with a short AGENTS.md, stable docs/ structure, CLAUDE.md compatibility symlinks, and ongoing verification for future changes.
+Use when a repository needs an agent-facing documentation system with a short AGENTS.md, stable docs/ structure, a CLAUDE.md compatibility import shim, and ongoing verification for future changes.
 
 ## Skill Structure
 

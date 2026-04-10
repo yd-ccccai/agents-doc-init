@@ -1,7 +1,7 @@
 ---
 name: agents-doc-init
-description: Use when a repository needs an agent-facing documentation system with a short AGENTS.md, stable docs/ structure, CLAUDE.md compatibility symlinks, and ongoing verification for future changes.
-version: 1.0.0
+description: Use when a repository needs an agent-facing documentation system with a short AGENTS.md, stable docs/ structure, a CLAUDE.md compatibility import shim, and ongoing verification for future changes.
+version: 1.1.0
 ---
 
 # Agents Doc Init
@@ -15,6 +15,7 @@ All generated outputs in the target repository must be in English. This applies 
 Use this skill when the user asks to:
 
 - migrate `CLAUDE.md` to `AGENTS.md`
+- replace `CLAUDE.md` symlinks with an import shim
 - initialize agent docs for a repository
 - add `docs/index.md` and `docs/log.md`
 - make `README.md` an entry document instead of a knowledge dump
@@ -60,13 +61,13 @@ Produce or refresh the target repository structure:
 project-root/
 ├── README.md
 ├── AGENTS.md
-├── CLAUDE.md -> AGENTS.md
+├── CLAUDE.md
 ├── docs/
 │   ├── index.md
 │   └── log.md
 └── <optional-subdir>/
     ├── AGENTS.md
-    └── CLAUDE.md -> AGENTS.md
+    └── CLAUDE.md
 ```
 
 Use:
@@ -74,6 +75,13 @@ Use:
 - [references/design-rules.md](references/design-rules.md) for layering and scope
 - [references/doc-templates.md](references/doc-templates.md) for minimal output templates
 - [references/retrieval-policy.md](references/retrieval-policy.md) for `docs/log.md` retrieval rules
+- [references/compatibility-policy.md](references/compatibility-policy.md) for the `CLAUDE.md` compatibility contract
+
+When generating or refreshing compatibility files:
+
+- create `CLAUDE.md` as a regular text file whose entire body is `@AGENTS.md`
+- if a sibling `CLAUDE.md -> AGENTS.md` symlink already exists, replace it with the regular-file import shim
+- if `CLAUDE.md` exists as a regular file and contains anything other than the exact shim, stop and report a repair action instead of overwriting user content
 
 ### 4. Install or Refresh Verifier
 
@@ -87,7 +95,7 @@ The verifier must:
 - run on Windows, macOS, and Linux
 - emit English output
 - return actionable repair guidance, not bare errors
-- validate every directory containing `AGENTS.md` also contains a sibling `CLAUDE.md -> AGENTS.md`
+- validate every directory containing `AGENTS.md` also contains a sibling `CLAUDE.md` import shim for that same local file
 
 If the repository does not already have remote CI, also generate:
 
@@ -104,7 +112,7 @@ Ensure `docs/index.md` points only to real, stable docs. Remove stale links. Add
 
 Verify at least:
 
-- every `AGENTS.md` has a sibling `CLAUDE.md` symlink
+- every `AGENTS.md` has a sibling `CLAUDE.md` regular-file import shim
 - root `AGENTS.md` satisfies the brevity contract
 - `docs/index.md` matches real stable docs
 - `docs/log.md` uses the required retrieval statement and entry format
@@ -146,6 +154,17 @@ The exact retrieval statement from [references/retrieval-policy.md](references/r
 - root `AGENTS.md`
 - `docs/index.md`
 - `docs/log.md`
+
+### CLAUDE.md Compatibility
+
+For every directory containing `AGENTS.md`:
+
+- create a sibling regular-file `CLAUDE.md`
+- set the file body to the exact text `@AGENTS.md`
+- allow only an optional trailing newline
+- do not append comments, headings, or Claude-specific instructions
+- on refresh, replace legacy `CLAUDE.md -> AGENTS.md` symlinks automatically
+- on refresh, do not overwrite an existing non-shim `CLAUDE.md`; fail with repair guidance instead
 
 ### Verifier UX
 

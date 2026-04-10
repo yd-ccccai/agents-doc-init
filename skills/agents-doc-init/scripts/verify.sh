@@ -34,6 +34,7 @@ check_file "$SKILL_DIR/SKILL.md"
 check_file "$SKILL_DIR/references/design-rules.md"
 check_file "$SKILL_DIR/references/doc-templates.md"
 check_file "$SKILL_DIR/references/retrieval-policy.md"
+check_file "$SKILL_DIR/references/compatibility-policy.md"
 check_file "$SKILL_DIR/references/enforcement-model.md"
 check_file "$SKILL_DIR/scripts/verify.sh"
 
@@ -61,6 +62,12 @@ grep -q 'Use when a repository needs an agent-facing documentation system' "$ROO
   "The primary README should advertise the published skill in English." \
   "Restore the English agents-doc-init description in README.md."
 
+grep -q 'CLAUDE.md compatibility import shim' "$ROOT_DIR/README.md" || fail \
+  "README_EN_COMPAT" \
+  "README.md does not describe the current CLAUDE.md compatibility contract." \
+  "The primary README should match the published import-shim strategy." \
+  "Update README.md to mention the CLAUDE.md compatibility import shim."
+
 grep -q '^### agents-doc-init$' "$ROOT_DIR/README.zh-CN.md" || fail \
   "README_ZH_ENTRY" \
   "README.zh-CN.md does not list agents-doc-init in the available skills section." \
@@ -73,11 +80,29 @@ grep -q '用于为仓库建立并持续维护面向 AI coding agent 的文档体
   "The Chinese companion README should match the published skill description style used here." \
   "Restore the Chinese agents-doc-init description in README.zh-CN.md."
 
+grep -q '`CLAUDE.md` 导入兼容文件' "$ROOT_DIR/README.zh-CN.md" || fail \
+  "README_ZH_COMPAT" \
+  "README.zh-CN.md does not describe the current CLAUDE.md compatibility contract." \
+  "The Chinese README should match the published import-shim strategy." \
+  "Update README.zh-CN.md to mention the CLAUDE.md import compatibility file."
+
 grep -q 'Documentation Contract' "$SKILL_DIR/SKILL.md" || fail \
   "CONTRACT_SECTION" \
   "SKILL.md does not define the required Documentation Contract section." \
   "The target repositories need a compact contract block for ongoing enforcement." \
   "Add the Documentation Contract section back to SKILL.md."
+
+grep -q 'CLAUDE.md Compatibility' "$SKILL_DIR/SKILL.md" || fail \
+  "COMPAT_SECTION" \
+  "SKILL.md does not define the current CLAUDE.md compatibility contract." \
+  "The skill must specify the import-shim behavior it generates and verifies." \
+  "Add the CLAUDE.md Compatibility section back to SKILL.md."
+
+grep -q '@AGENTS.md' "$SKILL_DIR/references/compatibility-policy.md" || fail \
+  "COMPAT_SHIM" \
+  "The compatibility policy file is missing the required import shim text." \
+  "The skill needs one exact CLAUDE.md shim contract that can be verified reliably." \
+  "Restore the exact @AGENTS.md shim text in references/compatibility-policy.md."
 
 grep -q 'Do not load docs/log.md in full; retrieve only the relevant slices by date, keyword, or topic\.' "$SKILL_DIR/references/retrieval-policy.md" || fail \
   "RETRIEVAL_STATEMENT" \

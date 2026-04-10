@@ -71,4 +71,4 @@ Add a nested `AGENTS.md` only when all of the following are true:
 - the rules are hard to infer from code alone
 - the rules are worth reusing in future work
 
-Every directory containing `AGENTS.md` must also contain a sibling `CLAUDE.md` symlink pointing to that same local `AGENTS.md`.
+Every directory containing `AGENTS.md` must also contain a sibling regular-file `CLAUDE.md` whose entire body is `@AGENTS.md`, pointing Claude Code back to that same local `AGENTS.md` without duplicating content.

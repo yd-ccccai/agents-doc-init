@@ -22,7 +22,7 @@ npx skills add https://github.com/yd-ccccai/agents-doc-init.git
 
 ### agents-doc-init
 
-用于为仓库建立并持续维护面向 AI coding agent 的文档体系。当用户需要初始化或刷新 AGENTS.md、README.md、docs/index.md、docs/log.md、就近 AGENTS.md 与对应 CLAUDE.md 软链接，并为后续变更加入持续校验时使用。
+用于为仓库建立并持续维护面向 AI coding agent 的文档体系。当用户需要初始化或刷新 AGENTS.md、README.md、docs/index.md、docs/log.md、就近 AGENTS.md 与对应的 `CLAUDE.md` 导入兼容文件，并为后续变更加入持续校验时使用。
 
 ## Skill 结构
 

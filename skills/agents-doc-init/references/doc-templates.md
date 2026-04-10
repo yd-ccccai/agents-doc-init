@@ -102,10 +102,10 @@ Do not load docs/log.md in full; retrieve only the relevant slices by date, keyw
 
 ## CLAUDE.md Compatibility
 
-Do not generate a standalone `CLAUDE.md` body. Create a sibling symlink:
+Do not generate a standalone `CLAUDE.md` body. Create a sibling regular file:
 
 ```text
-CLAUDE.md -> AGENTS.md
+@AGENTS.md
 ```
 
-This rule applies at the repository root and in every directory containing a nested `AGENTS.md`.
+This rule applies at the repository root and in every directory containing a nested `AGENTS.md`. Do not append any other content to `CLAUDE.md`.

@@ -34,7 +34,7 @@ Suggested output paths:
 The generated verifier must validate:
 
 - required root files exist
-- every directory containing `AGENTS.md` also contains a sibling `CLAUDE.md` symlink to that same local `AGENTS.md`
+- every directory containing `AGENTS.md` also contains a sibling regular-file `CLAUDE.md` import shim for that same local `AGENTS.md`
 - root `AGENTS.md` satisfies brevity and structure rules
 - nested `AGENTS.md` files stay local and short
 - the documentation contract exists in root `AGENTS.md`
